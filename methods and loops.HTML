@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Methods and Loops</title>
+<style>
+body { font-family: Arial; max-width: 600px; margin: 50px auto; }
+button { padding: 10px 15px; margin: 5px; } #output { border: 1px solid #ccc; padding: 15px; }
+</style>
+</head>
+<body>
+<h1>Methods and Loops</h1>
+<button onclick="displayNumbers()">Numbers (Loop)</button>
+<button onclick="displayDoubled()">Doubled</button>
+<button onclick="filterEven()">Even</button>
+<button onclick="sumAll()">Sum</button>
+<div id="output"></div>
+<script>
+const nums = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+function displayNumbers() {
+let r = ""; for (let i = 0; i < nums.length; i++) r += nums[i] + " ";
+document.getElementById("output").innerHTML = "Numbers: " + r;
+}
+function displayDoubled() { document.getElementById("output").innerHTML = "Doubled: " + nums.map(n => n * 2).join(", "); }
+function filterEven() { document.getElementById("output").innerHTML = "Even: " + nums.filter(n => n % 2 === 0).join(", "); }
+function sumAll() { document.getElementById("output").innerHTML = "Sum: " + nums.reduce((s, n) => s + n, 0); }
+</script>
+</body>
+</html>
